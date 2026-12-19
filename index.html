@@ -139,14 +139,14 @@ footer {
   .product { padding: 25px; }
   nav { padding: 16px; }
 }
-</style>
+.navlinks{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.navlinks a:last-child{border:1px solid #38BDF855;padding:9px 13px;border-radius:10px}.pidego small{font-size:.55em;letter-spacing:-.5px}.demo{font-size:13px}.hero{padding:75px 24px}#pidego,#business{padding-top:25px;padding-bottom:25px}@media(max-width:650px){.navlinks{gap:8px;justify-content:flex-end}.navlinks a{font-size:12px}.pidego{font-size:38px}}</style>
 </head>
 <body>
 
 <header>
   <nav>
     <div class="logo">Nexo<span>QR</span></div>
-    <a href="#pidego">Nuestros servicios</a>
+    <div class="navlinks"><a href="#pidego">Soluciones</a><a href="./pidego/admin/">PideGo Business</a></div>
   </nav>
 </header>
 
@@ -159,8 +159,8 @@ footer {
     <p>Transformamos la experiencia de tus clientes
     con catálogos digitales, cartas interactivas
     y pedidos mediante códigos QR.</p>
-    <a class="btn" href="#pidego">
-      Descubre PideGo →
+    <a class="btn" href="./pidego/">
+      Explorar catálogo demo →
     </a>
   </div>
 
@@ -172,12 +172,10 @@ footer {
       y recibir pedidos directamente por WhatsApp.
       Diseñado para cafeterías, restaurantes,
       tiendas y emprendimientos.</p>
-      <a class="btn" href="#funciones">
-        Conoce sus funciones
-      </a>
+      <a class="btn" href="./pidego/">Ver catálogo · Lonya Coffee</a><p class="demo">Demostración interactiva · Sin pedidos ni cobros reales.</p>
     </div>
   </section>
-
+<section id="business"><div class="product"><div class="pidego">Pide<span>Go</span> <small>Business</small></div><h2>Tu negocio, bajo control.</h2><p>Panel empresarial para propietarios y administradores. Gestiona tu carta, precios y disponibilidad de productos.</p><a class="btn" href="./pidego/admin/">Abrir panel de demostración</a><p class="demo">Versión de prueba: los cambios se guardan en este navegador. Acceso privado, sincronización, gestión de pedidos y pagos aún en desarrollo.</p></div></section>
   <section id="funciones">
     <h2>Tu negocio, conectado al futuro.</h2>
     <div class="cards">
