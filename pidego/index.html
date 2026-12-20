@@ -95,9 +95,10 @@ async function generatePurchaseNote(){
  function wrap(s,max,font){ctx.font=font;let lines=[],line='';for(const word of String(s).split(/\s+/)){if(ctx.measureText(line+' '+word).width>max&&line){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);return lines}
  for(const p of items){rows.push({p,lines:wrap(p.qty+' × '+p.name,310,'bold 17px sans-serif'),details:wrap([p.size,p.milk,p.mode==='llevar'?'Para llevar · envase incluido':'En mesa',p.notes?'Nota: '+p.notes:''].filter(Boolean).join(' · '),424,'13px sans-serif')})}
  canvas.height=398+rows.reduce((s,r)=>s+38+r.lines.length*21+r.details.length*17,0);
+ const logicalHeight=canvas.height;const scale=3;canvas.width=480*scale;canvas.height=logicalHeight*scale;ctx.scale(scale,scale);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  function text(s,x,y,font,color='#202020',align='left'){ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,y)}
  function rule(y){ctx.strokeStyle='#d4d4d4';ctx.beginPath();ctx.moveTo(28,y);ctx.lineTo(452,y);ctx.stroke()}
- ctx.fillStyle='#ffffff';ctx.fillRect(0,0,480,canvas.height);ctx.strokeStyle='#171717';ctx.lineWidth=2;ctx.strokeRect(9,9,462,canvas.height-18);ctx.lineWidth=1;
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,480,logicalHeight);ctx.strokeStyle='#171717';ctx.lineWidth=2;ctx.strokeRect(9,9,462,logicalHeight-18);ctx.lineWidth=1;
  try{const logo=new Image();logo.src='fotos-lonya-coffee/logo.webp';await logo.decode();ctx.save();ctx.beginPath();ctx.arc(240,42,25,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,215,17,50,50);ctx.restore()}catch{}
  text('LONYA COFFEE',240,91,'bold 26px Georgia','#171717','center');text('CAFÉ DE MONTAÑA · AMAZONAS',240,110,'11px sans-serif','#666666','center');rule(124);
  text('NOTA DE PEDIDO',28,145,'bold 15px sans-serif');text(ref,452,145,'12px sans-serif','#555555','right');text(stamp,28,166,'13px sans-serif');text(mode+(mode==='Para llevar'?'':' · Mesa '+mesa),28,185,'13px sans-serif');text('Pago elegido: '+payment,28,204,'13px sans-serif');rule(216);y=238;
