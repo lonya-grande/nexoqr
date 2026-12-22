@@ -22,10 +22,10 @@
 
 ## Pruebas reales ejecutadas
 Transacciones con rollback y rol autenticado de prueba: precio manipulado, pedido válido, flujo de estados/cobro, llamada al mozo, cuenta, duplicado, mesa inválida, producto y negocio ajenos, modificación de publicación y total, lectura anónima, adicional válido/falso/negativo, ventas de prueba excluidas y distinción administrador/propietario. Ambas baterías pasaron tras la última migración. El pedido de prueba preexistente y los catálogos quedaron intactos.
-Verificación de JavaScript y de publicación en el navegador sin sesión. Los botones nuevos se encuentran en el HTML; la carta privada no entrega catálogo sin iniciar sesión. Pendiente la prueba integral con sesión real de propietario y dispositivo físico.
+Verificación de JavaScript y de publicación en el navegador sin sesión. Los botones nuevos se encuentran en el HTML; la carta privada no entrega catálogo sin iniciar sesión. Prueba integral con sesión real de Cafetería Pardos superada el 21/12/2026, 21:30 (Perú): desde otra pestaña de la carta se solicitó mozo, cuenta y un capuchino de S/ 10 en la mesa 3. Los tres avisos llegaron automáticamente al panel conectado; se atendieron ambas solicitudes y se completó aceptación, preparación, listo, entrega y cobro simulado del pedido. Supabase confirmó los tres registros como entregados y de prueba. El resumen mostró 0 pendientes y S/ 0.00 en ventas reales. Activación de voz y sonido confirmada en la interfaz; audibilidad en un teléfono físico y Web Push con el panel cerrado todavía pendientes.
 
 ## Puerta de salida comercial
-1. Validación de carta / panel en dispositivos independientes con un propietario autorizado; comprobar sonido, voz y notificaciones.
+1. Prueba de carta y panel en pestañas independientes con propietario autorizado: superada. Pendiente repetir en dispositivos físicos independientes y comprobar sonido, voz y notificaciones.
 2. Implementar Web Push con autorización y suscripciones por dispositivo; no prometer avisos con app cerrada sin comprobar servidor, dispositivo y permisos.
 3. Habilitar pedidos de clientes sin sesión mediante API pública limitada y QR protegidos; realizar pruebas de abuso y aislamiento antes de activar los negocios.
 4. Usar hosting compatible con SaaS comercial. GitHub Pages se conserva para el piloto y catálogo original, no para operar el servicio comercial.
